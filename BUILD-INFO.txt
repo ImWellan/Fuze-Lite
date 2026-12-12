@@ -1,5 +1,78 @@
-Fuse Player V1.0.0 - build record
-================================
+Fuze Lite 1.0.1 | Publication et compilation / Release and build record
+=====================================================================
+
+Publication / Release: 2026-12-08 22:36:20 UTC
+Tag: v1.0.1
+Tag commit: 013e0b890bd4dde8f7467603da3a996a5fefa833
+Release: https://github.com/ImWellan/Fuze-Lite/releases/tag/v1.0.1
+Metadata: https://api.github.com/repos/ImWellan/Fuze-Lite/releases/tags/v1.0.1
+
+FR : Métadonnées de publication confirmées. Les empreintes ci-dessous sont
+celles déclarées par GitHub pour les fichiers publiés. Elles n'ont pas été
+recalculées à partir des fichiers téléchargés. Le contenu du fichier de
+sommes de contrôle joint à la publication n'a pas été inspecté.
+EN: Release metadata is confirmed. The hashes below are the digests reported
+by GitHub for the uploaded assets. They were not independently recomputed
+from downloaded files. The contents of the attached checksum file have not
+been inspected.
+
+Asset: Fuze-Lite-Setup-1.0.1-win-x64.exe
+Size (bytes): 95058821
+SHA-256: 8f901535736358027f083d8666534a6dcc1077e5fcd18e33fcbf6c82ca4c52b5
+
+Asset: Fuze-Lite-1.0.1-source.zip
+Size (bytes): 784063933
+SHA-256: 90265abbfb490d1abf3a40d9e5b2ea3cc22a733def3e63abefc957cdbfaf0777
+
+Asset: SHA256SUMS.txt
+Size (bytes): 195
+SHA-256 (du fichier lui-même / of the file itself):
+3971048816d83c5acd58dc524c5fc7cac992bbfeef8be96bdb13dadfec089848
+
+Configuration déclarée au tag / Configuration declared at the tag:
+Project: FusePlayer.csproj
+AssemblyName: Fuze
+TargetFramework: net10.0-windows
+UseWPF: true
+PlatformTarget: x64
+RuntimeIdentifier: win-x64
+SelfContained: false (project default)
+PublishSingleFile: false (project default)
+
+FR : Les valeurs du projet ne sont pas la preuve des options réellement
+utilisées pour produire l'installateur 1.0.1. Le script publish-win-x64.cmd
+au tag indique encore -p:Version=1.0.0. Ne pas le présenter comme la commande
+réellement exécutée pour la publication 1.0.1.
+EN: Project values do not establish the actual options used to produce the
+1.0.1 installer. The publish-win-x64.cmd script at the tag still specifies
+-p:Version=1.0.0. Do not present it as the command actually executed for 1.0.1.
+
+Données non confirmées / Unconfirmed information for 1.0.1:
+- Date et environnement de compilation / Build date and environment
+- SDK .NET, runtime, MSBuild et OS / .NET SDK, runtime, MSBuild and OS
+- Commande effective et configuration / Actual command and configuration
+- Empreinte et version de l'exécutable interne / Internal executable hash and version
+- Empreinte, révisions et configuration natives / Native hash, revisions and configuration
+- Versions et provenance du chargeur Vulkan et des autres composants / Vulkan loader and other component versions and provenance
+- Correspondance exacte source et binaire / Exact source and binary correspondence
+- Résultats de compilation, avertissements et erreurs / Build results, warnings and errors
+- Tests de lancement, d'installation, de mise à jour et de lecture / Launch, installation, update and playback tests
+
+FR : Aucune compilation ni aucun test n'est attesté par cette mise à jour
+ documentaire. Renseigner ces champs uniquement à partir de preuves propres
+ à la version 1.0.1. L'empreinte de l'installateur ne remplace pas celle de
+ Fuze.exe ou de libmpv-2.dll.
+EN: This documentation update does not attest to any build or test. Populate
+ these fields only from evidence specific to version 1.0.1. The installer
+ hash is not a substitute for the Fuze.exe or libmpv-2.dll hash.
+
+=====================================================================
+Historique / Historical record: Fuse Player V1.0.0, 2026-08-31
+=====================================================================
+FR : Informations conservées du document original. Ne pas les attribuer
+ à la version 1.0.1 sans vérification indépendante.
+EN: Information retained from the original document. Do not attribute it
+ to version 1.0.1 without independent verification.
 
 Application: Fuze.exe
 Project: FusePlayer.csproj
@@ -14,7 +87,7 @@ Build environment observed on 2026-08-31:
 - MSBuild: 18.6.11+35b593beb
 - Operating system: Windows 10.0.26200
 
-Release publication command:
+Release publication command (1.0.0):
 
 dotnet publish FusePlayer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true -p:Version=1.0.0
 
@@ -37,20 +110,30 @@ It enables --enable-gpl and --enable-version3. The exact external-library
 inventory is recorded in THIRD-PARTY-SOURCE-MANIFEST.md. The native DLL has no
 separate FFmpeg DLL imports; the FFmpeg objects are part of libmpv.
 
-Native build evidence is preserved in `Native Build Logs` in this Code
-package. It includes the FFmpeg and mpv configure output, the final mpv
-status, and the compatibility-target logs for ngtcp2, libvpl, libplacebo,
-libsixel and SubRandR.
+Native build evidence is preserved in Native Build Logs in the historical Code
+package. It includes FFmpeg and mpv configure output, final mpv status and
+compatibility logs for ngtcp2, libvpl, libplacebo, libsixel and SubRandR.
 
-The source package includes the matching source trees and recipes under
+The historical source package includes matching source trees and recipes under
 Third-Party Source. The older mpv-7b8915bc1d and ffmpeg-1d7b14f61 archives are
 historical artifacts and are not the revisions used by this DLL.
 
-The release executable is a self-contained single-file publication. The
-publish-win-x64.cmd script supplies the same single-file properties and writes
-the result to artifacts\\single before copying Fuze.exe to the package root.
+The historical release executable is a self-contained single-file publication.
+The historical publish-win-x64.cmd script writes to artifacts\\single before
+copying Fuze.exe to the package root.
 
 Packaging validation on 2026-08-31: an isolated Release build and an isolated
 self-contained single-file publish completed with 0 warnings and 0 errors.
-The published package executable was not replaced during this documentation
+The published package executable was not replaced during that documentation
 pass, and Fuse was not launched or visually tested.
+
+FR : Résumé du relevé historique. Le rapport FFmpeg indiquait GPL version 3
+ou ultérieure, avec --enable-gpl et --enable-version3. Les objets FFmpeg étaient
+intégrés à libmpv; les journaux et recettes du paquet historique documentaient
+les dépendances et correctifs. Les anciennes archives mpv et FFmpeg n'étaient
+pas les sources correspondantes de cette DLL. Le script historique produisait
+une publication autonome à fichier exécutable unique dans artifacts\\single,
+puis copiait Fuze.exe à la racine. Le 31 août 2026, une compilation Release et
+une publication autonome isolées ont été déclarées réussies avec 0
+avertissement et 0 erreur. L'exécutable publié n'avait pas été remplacé lors
+de cette passe documentaire; aucun lancement ni test visuel n'avait été fait.
